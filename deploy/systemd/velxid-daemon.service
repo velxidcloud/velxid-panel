@@ -1,0 +1,14 @@
+[Unit]
+Description=Velxid Panel Native Daemon (No Docker)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/velxid-daemon --config /etc/velxid/daemon.json
+Restart=always
+RestartSec=5
+LimitNOFILE=1048576
+
+[Install]
+WantedBy=multi-user.target

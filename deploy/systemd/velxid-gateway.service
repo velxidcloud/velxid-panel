@@ -1,0 +1,16 @@
+[Unit]
+Description=Velxid Panel Unified Gateway (HTTP + WebSocket on :3000)
+After=network-online.target postgresql.service redis-server.service velxid-web.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/velxid/apps/gateway
+EnvironmentFile=/opt/velxid/.env
+Environment=PORT=3000
+ExecStart=/usr/bin/node /opt/velxid/apps/gateway/dist/index.mjs
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Token warna Velxid Panel: netral, tajam, kontras tinggi (gelap & terang). */
+:root {
+  --bg: 248 250 252;
+  --fg: 15 23 42;
+  --muted: 100 116 139;
+  --surface: 255 255 255;
+  --surface-solid: #ffffff;
+  --glass: #ffffff;
+  --glass-border: rgb(15 23 42 / 0.10);
+  --glass-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+  --field: #ffffff;
+  --term-bg: #0c0e12;
+  color-scheme: light;
+}
+.dark {
+  --bg: 11 13 17;
+  --fg: 236 240 245;
+  --muted: 138 147 162;
+  --surface: 17 20 26;
+  --surface-solid: #11141a;
+  --glass: #11141a;
+  --glass-border: rgb(255 255 255 / 0.08);
+  --glass-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+  --field: #0d1015;
+  --term-bg: #080a0d;
+  color-scheme: dark;
+}
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html, body { overflow-x: hidden; }
+body {
+  background: rgb(var(--bg));
+  color: rgb(var(--fg));
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+@layer components {
+  .glass {
+    background: var(--surface-solid);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+  .glass-hover { transition: border-color .15s ease, background-color .15s ease; }
+  .glass-hover:hover { border-color: rgb(59 130 246 / 0.4); }
+  .gradient-text { color: rgb(var(--fg)); }
+  .field {
+    width: 100%;
+    background: var(--field);
+    border: 1px solid var(--glass-border);
+    border-radius: 0.5rem;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.875rem;
+    color: rgb(var(--fg));
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .field:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgb(59 130 246 / 0.16); }
+  .field::placeholder { color: rgb(var(--muted) / 0.7); }
+  .terminal { background: var(--term-bg); font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
+}
+
+/* HP: input 16px agar iOS tidak auto-zoom */
+@media (max-width: 640px) {
+  .field { font-size: 16px; }
+  .terminal input { font-size: 16px !important; }
+}
+
+/* Latar login minimalis: titik grid halus tanpa efek neon/3D berlebihan */
+.login-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgb(var(--fg) / 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(65% 55% at 50% 40%, #000, transparent);
+  mask-image: radial-gradient(65% 55% at 50% 40%, #000, transparent);
+}
+
+/* Watermark halus Velxid */
+.velxid-watermark {
+  pointer-events: none;
+  user-select: none;
+}
+
+code { overflow-wrap: anywhere; }
+
+::selection { background: rgb(59 130 246 / 0.25); }
+:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
+* { scrollbar-width: thin; scrollbar-color: rgb(var(--muted) / 0.4) transparent; }
+*::-webkit-scrollbar { width: 7px; height: 7px; }
+*::-webkit-scrollbar-thumb { background: rgb(var(--muted) / 0.35); border-radius: 999px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
