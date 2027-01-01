@@ -22,7 +22,8 @@ Panel manajemen server game & bot untuk hosting, dimodifikasi agar berjalan **10
 Jalankan perintah berikut sebagai `root` di VPS Ubuntu/Debian:
 
 ```bash
-bash <(curl -fsSL [https://raw.githubusercontent.com/Velxidcloud/velxid-panel/main/install.sh](https://raw.githubusercontent.com/Velxidcloud/velxid-panel/main/install.sh))
+bash <(curl -fsSL https://raw.githubusercontent.com/Velxidcloud/velxid-panel/main/install.sh)
+
 ```
 
 Pilih menu **1**, lalu masukkan:
