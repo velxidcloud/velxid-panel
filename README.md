@@ -17,27 +17,33 @@ Panel manajemen server game & bot untuk hosting, dimodifikasi agar berjalan **10
 - PostgreSQL 16, Redis, Node.js 20+, dan Go 1.22+ (semua dipasang otomatis oleh `velxid-install.sh`).
 - Untuk node yang menjalankan bot/game: pasang runtime sesuai kebutuhan egg di host node (mis. Node.js 20 untuk bot WhatsApp, OpenJDK 21 untuk Minecraft Java).
 
-## Instalasi Panel (Tanpa Docker)
+## Instalasi Cepat (1 Baris)
 
-Ekstrak arsip proyek ke VPS, lalu jalankan installer native:
+Jalankan perintah berikut sebagai `root` di VPS Ubuntu/Debian:
 
 ```bash
-chmod +x velxid-install.sh
-sudo VELXID_ADMIN_PASSWORD='ganti-password-minimal-12-karakter' bash velxid-install.sh \
-  --install --mode caddy --domain panel.velxid.my.id \
-  --admin-email admin@velxid.my.id --admin-user admin
+bash <(curl -fsSL [https://raw.githubusercontent.com/Velxidcloud/velxid-panel/main/install.sh](https://raw.githubusercontent.com/Velxidcloud/velxid-panel/main/install.sh))
 ```
 
-Pilihan `--mode`:
-- `caddy` — memasang Caddy secara native untuk HTTPS otomatis (port 80 & 443).
-- `tunnel` — memasang `cloudflared` native dengan env `VELXID_CF_TUNNEL_TOKEN`.
-- `none` — panel berjalan di `127.0.0.1:3000` (web) dan `127.0.0.1:4000` (WebSocket gateway `/ws/*`), siap dihubungkan ke Nginx/reverse proxy sendiri.
+Pilih menu **1**, lalu masukkan:
+1. **Domain panel** (mis. `panel.domain.com`)
+2. **Cloudflare API Token** (izin: *Account → Cloudflare Tunnel → Edit*, *Zone → Zone → Read*, *Zone → DNS → Edit*) — Tunnel, Public Hostname (`1 app` ke `:3000`), dan DNS CNAME akan dibuat otomatis.
 
-Setelah selesai, cek status layanan:
+Email dan password admin otomatis dibuatkan serta ditampilkan di akhir instalasi, lengkap dengan **Local Node** (`velxid-daemon`) yang langsung online.
+
+## Fitur Utama
+
+- **100% Tanpa Docker & Tanpa systemd** — mendukung VPS NAT/container via supervisor ringan `velxid-svc`.
+- **1 Port Terpadu (`:3000`)** — Web Panel dan WebSocket konsol real-time berjalan di satu pintu masuk.
+- **File Manager (hingga 64 MB)** — unggah, ekstrak, dan edit file langsung dari browser.
+- **CLI Bawaan:**
 
 ```bash
-velxid doctor
-velxid status
+velxid doctor    # cek kesehatan semua layanan
+velxid status    # lihat status panel & node
+velxid logs      # lihat log layanan
+velxid restart   # restart panel
+velxid backup    # cadangkan database & .env
 ```
 
 ## Pasang Node (Tanpa Docker)
